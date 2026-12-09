@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resonance AI — Reworked Prototype & Technical Audit</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="workspace">
+    <!-- Left / Main: Interactive iPhone Prototype -->
+    <section class="device-stage" aria-label="Interactive Mobile Prototype">
+      <div class="stage-topbar">
+        <div class="brand-chip">
+          <span class="dot"></span>
+          <span>Resonance AI · v1.3 Reworked Prototype</span>
+        </div>
+        <div class="stage-controls">
+          <label class="role-switch" title="Switch simulated perspective">
+            <span>Role:</span>
+            <select id="roleSelect" aria-label="Switch user role">
+              <option value="listener">Listener (Guest / User)</option>
+              <option value="creator">Creator / Author</option>
+              <option value="admin">Admin Review (Simulated)</option>
+            </select>
+          </label>
+          <button id="toggleInspectorBtn" class="btn-ghost" type="button">Audit Inspector</button>
+          <button id="resetDemoBtn" class="btn-ghost" type="button" title="Reset prototype state">Reset</button>
+        </div>
+      </div>
+
+      <div class="iphone-frame">
+        <div class="status-bar">
+          <span class="time" id="statusTime">11:33</span>
+          <div class="dynamic-island" aria-hidden="true"></div>
+          <div class="status-icons" aria-hidden="true">
+            <span class="signal">•••</span>
+            <span class="wifi">Wi-Fi</span>
+            <span class="battery">100%</span>
+          </div>
+        </div>
+
+        <!-- Privacy / Guest Session Banner (Addresses R-01 & Guest Mode Limits) -->
+        <div id="sessionBanner" class="session-banner" role="region" aria-label="Session status"></div>
+
+        <!-- Main Scrollable Screen Viewport -->
+        <main id="screenContent" class="screen-content" tabindex="-1"></main>
+
+        <!-- Persistent Mini-Player (Shown above Tab Bar when a book is loaded) -->
+        <div id="miniPlayer" class="mini-player hidden" role="region" aria-label="Mini Audio Player"></div>
+
+        <!-- Bottom Navigation Bar (Fixed with guaranteed content clearance) -->
+        <nav id="bottomNav" class="bottom-nav" aria-label="Primary Navigation"></nav>
+
+        <!-- Modal / Sheet Layer inside iPhone Frame -->
+        <div id="modalOverlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+          <div id="modalSheet" class="modal-sheet"></div>
+        </div>
+
+        <!-- Toast Notification -->
+        <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Right: Reworked REA Audit & Edge-Case Simulator -->
+    <aside id="auditPanel" class="audit-panel" aria-label="Technical Audit Inspector">
+      <div class="audit-header">
+        <div>
+          <p class="eyebrow">REA TECHNICAL AUDIT · REWORKED</p>
+          <h1>Verified Flags &amp; Prototype Fixes</h1>
+        </div>
+        <span class="evidence-badge">10 Evidence Items</span>
+      </div>
+
+      <div class="audit-tabs" role="tablist">
+        <button class="audit-tab active" data-audit-tab="flags" type="button">Defect Register</button>
+        <button class="audit-tab" data-audit-tab="sim" type="button">Edge-Case Simulator</button>
+        <button class="audit-tab" data-audit-tab="arch" type="button">Data &amp; Security</button>
+      </div>
+
+      <div id="auditBody" class="audit-body"></div>
+    </aside>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
