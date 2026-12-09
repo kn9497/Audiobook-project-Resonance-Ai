@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resonance — Learn Something New Every Day</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Clean White Top Navigation (Blinkist-inspired) -->
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a href="#top" class="brand-logo" aria-label="Resonance Home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Resonance</span>
+      </a>
+      <nav class="nav-links" aria-label="Landing Navigation">
+        <a href="#value">How it works</a>
+        <a href="#discover">Categories</a>
+        <a href="#prototype">Interactive App</a>
+        <a href="#audit">Audit Fixes</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="#prototype" class="btn-link">Try Demo</a>
+        <a href="#prototype" class="btn-cta-sm" onclick="window.__app && window.__app.focusApp('listener')">Get started</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="hero-eyebrow">15-MINUTE AUDIOBOOKS &amp; ETHICAL AI NARRATION</p>
+          <h1 class="serif-hero">Learn something new every day.</h1>
+          <p class="hero-sub">
+            Get key ideas from books, podcasts, and experts in 15 minutes—or record a verified 10–15 second voice sample to bring your own stories to life.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#prototype" class="btn-cta-lg" onclick="window.__app && window.__app.focusApp('listener')">Get started free</a>
+            <a href="#audit" class="btn-outline-lg">See 12 fixed audit flags</a>
+          </div>
+          <p class="hero-footnote">Instant Guest Mode (up to 6 books) · Transparent privacy · Built for iOS, macOS &amp; web</p>
+        </div>
+
+        <div class="hero-visual" aria-label="Resonance app preview">
+          <div class="hero-device-card">
+            <div class="hero-card-header">
+              <span class="pill-green">Trending in 15 min</span>
+              <span class="caption-meta">4.8 ★ Listener Rating</span>
+            </div>
+            <div class="hero-book-strip" id="heroBookStrip"></div>
+            <div class="hero-player-preview">
+              <div>
+                <div class="mini-label">Now Playing · 1.25x</div>
+                <div class="mini-title">Before You Loved Me — Ch. 1</div>
+              </div>
+              <a href="#prototype" class="btn-cta-sm" onclick="window.__app && window.__app.playFromLanding('book-1')">▶ Listen</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Credibility Stats Strip -->
+    <section class="stats-section" aria-label="Platform highlights">
+      <div class="container stats-grid">
+        <div class="stat-item">
+          <div class="stat-num serif-num">50K+</div>
+          <div class="stat-label">Audio minutes &amp; downloads</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num serif-num">4.8 ★</div>
+          <div class="stat-label">Verified average rating</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num serif-num">15 min</div>
+          <div class="stat-label">Average key-insight listen</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num serif-num">12 / 12</div>
+          <div class="stat-label">Audit &amp; a11y flags resolved</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Value Sections -->
+    <section id="value" class="value-section">
+      <div class="container">
+        <div class="section-intro">
+          <h2 class="serif-h2">Built for curious minds and independent voices.</h2>
+          <p class="section-lead">Clear listening controls, verified creators, and zero hidden data practices.</p>
+        </div>
+
+        <div class="value-grid">
+          <article class="value-card">
+            <div class="value-icon">🎧</div>
+            <h3>Read and listen to key insights</h3>
+            <p>Jump straight into chapter summaries at 0.5x–2.0x speed, save timestamped notes, and download over Wi-Fi for flights or commutes—with Lock Screen and AirPods auto-pause support.</p>
+          </article>
+          <article class="value-card">
+            <div class="value-icon">✨</div>
+            <h3>Feed your curiosity</h3>
+            <p>Explore curated shelves across Fiction, Self-Help, Romance, Fantasy, and Non-Fiction. Unrated titles are clearly marked <strong>New</strong>—never misleading 0.0 scores.</p>
+          </article>
+          <article class="value-card">
+            <div class="value-icon">🎙️</div>
+            <h3>Learn from experts &amp; creators</h3>
+            <p>Authors verify identity on-device via Apple Vision, record a passphrase-checked 10–15s voice sample with explicit consent, and track deduplicated listener analytics.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category Discovery -->
+    <section id="discover" class="discover-section">
+      <div class="container">
+        <div class="discover-head">
+          <div>
+            <h2 class="serif-h2">Explore popular topics</h2>
+            <p class="section-lead">Pick a topic to filter titles—click any book to open it in the live player below.</p>
+          </div>
+          <div class="topic-chips" id="landingTopicChips" role="tablist" aria-label="Popular topics"></div>
+        </div>
+        <div class="landing-book-grid" id="landingBookGrid"></div>
+      </div>
+    </section>
+
+    <!-- Testimonial -->
+    <section class="testimonial-section">
+      <div class="container testimonial-box">
+        <blockquote class="serif-quote">
+          “I get the core ideas of a new book during my morning walk, and publishing my own 12-minute audio essay took one clean workflow with zero guesswork.”
+        </blockquote>
+        <div class="testimonial-author">
+          <strong>Ananya Kapoor</strong> · Independent Author &amp; Daily Listener
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Remediated Prototype & Audit Workbench -->
+    <section id="prototype" class="workbench-section">
+      <div class="container">
+        <div class="workbench-header">
+          <div>
+            <p class="hero-eyebrow">PRODUCT-LED INTERACTIVE PROTOTYPE</p>
+            <h2 class="serif-h2">Try the remediated Resonance app</h2>
+            <p class="section-lead">Every flag from the expanded audit—including Keychain migration, In-App Account Deletion, Age 9–12 Gate, Accessibility (Dynamic Type &amp; High Contrast), Voice Passphrase Consent, and Unpublish Race Protection—is live below.</p>
+          </div>
+          <div class="stage-controls">
+            <label class="role-switch" title="QA Simulation Role Switcher">
+              <span>QA View:</span>
+              <select id="roleSelect" aria-label="Switch QA simulation role">
+                <option value="listener">Listener (Guest / User)</option>
+                <option value="creator">Creator / Author</option>
+                <option value="admin">Admin Queue (Server RLS Sim)</option>
+              </select>
+            </label>
+            <button id="deviceSizeBtn" class="btn-outline-sm" type="button">iPhone (390px)</button>
+            <button id="toggleInspectorBtn" class="btn-outline-sm" type="button">Toggle Audit Panel</button>
+            <button id="resetDemoBtn" class="btn-outline-sm" type="button">Reset State</button>
+          </div>
+        </div>
+
+        <div class="workspace" id="workspaceRoot">
+          <!-- Interactive Mobile / macOS Frame -->
+          <div class="device-stage">
+            <div id="deviceFrame" class="iphone-frame">
+              <div class="status-bar">
+                <span class="time" id="statusTime">11:33</span>
+                <div class="dynamic-island" aria-hidden="true"></div>
+                <div class="status-icons" aria-hidden="true">
+                  <span>•••</span>
+                  <span>Wi-Fi</span>
+                  <span>100%</span>
+                </div>
+              </div>
+
+              <!-- Lock Screen / AirPods Media Bar (when playing) -->
+              <div id="lockScreenBar" class="lockscreen-bar hidden" role="region" aria-label="System Media Controls"></div>
+
+              <!-- Session / Privacy / Guest Cap Banner -->
+              <div id="sessionBanner" class="session-banner" role="region" aria-label="Session status"></div>
+
+              <!-- Main Scrollable Viewport -->
+              <div id="screenContent" class="screen-content" tabindex="-1"></div>
+
+              <!-- Persistent Mini-Player -->
+              <div id="miniPlayer" class="mini-player hidden" role="region" aria-label="Mini Audio Player"></div>
+
+              <!-- Bottom Navigation Bar -->
+              <nav id="bottomNav" class="bottom-nav" aria-label="App Navigation"></nav>
+
+              <!-- Modal Sheet -->
+              <div id="modalOverlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+                <div id="modalSheet" class="modal-sheet"></div>
+              </div>
+
+              <!-- Toast -->
+              <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <!-- Right: Audit & Fix Verification Panel -->
+          <aside id="audit" class="audit-panel" aria-label="Technical Audit Inspector">
+            <div class="audit-header">
+              <div>
+                <p class="hero-eyebrow">COMPLETE REA REMEDIATION</p>
+                <h3>12 Flags Audited &amp; Fixed</h3>
+              </div>
+              <span class="pill-green">Verified + New</span>
+            </div>
+
+            <div class="audit-tabs" role="tablist">
+              <button class="audit-tab active" data-audit-tab="flags" type="button">All 12 Flags</button>
+              <button class="audit-tab" data-audit-tab="sim" type="button">Stress Simulator</button>
+              <button class="audit-tab" data-audit-tab="arch" type="button">Security &amp; Compliance</button>
+            </div>
+
+            <div id="auditBody" class="audit-body"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong class="brand-logo" style="font-size:16px;">Resonance</strong>
+        <p class="caption-meta">Reworked REA Audit &amp; Product Prototype · Design system inspired by Blinkist tokens</p>
+      </div>
+      <div class="footer-links">
+        <a href="#prototype" onclick="window.__app && window.__app.jumpToFlag('R-01')">Privacy &amp; Keychain Fix</a>
+        <a href="#prototype" onclick="window.__app && window.__app.jumpToFlag('R-08')">Accessibility</a>
+        <a href="AUDIT_REPORT.md" target="_blank">Read Full Audit Report</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
